@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teebayos Pastries</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#fff8f4;
+color:#593342;
+}
+header{
+background:#f7c5d6;
+padding:25px;
+text-align:center;
+}
+h1{font-size:38px;margin:8px 0}
+.hero{
+text-align:center;
+padding:45px 20px;
+background:linear-gradient(135deg,#ffe0eb,#fff1d7);
+}
+.hero h2{font-size:32px}
+.menu{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:18px;
+padding:20px;
+}
+.card{
+background:white;
+border:1px solid #f3d5df;
+border-radius:20px;
+padding:20px;
+text-align:center;
+box-shadow:0 4px 12px #0000000a;
+}
+.food{font-size:65px}
+button{
+background:#b83d72;
+color:white;
+border:0;
+border-radius:25px;
+padding:12px 20px;
+font-size:16px;
+cursor:pointer;
+}
+.whatsapp{
+background:#168b49;
+}
+section h2{text-align:center}
+footer{
+text-align:center;
+padding:25px;
+background:#f7c5d6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div style="font-size:40px">🎀</div>
+<h1>Teebayos Pastries</h1>
+<p>Sweet moments, delicious bites ❤️</p>
+</header>
+
+<div class="hero">
+<h2>Welcome to Teebayos Pastries</h2>
+<p>Delicious homemade doughnuts and snacks in Bauchi.</p>
+<button class="whatsapp" onclick="order('General enquiry')">
+💬 Order on WhatsApp
+</button>
+</div>
+
+<section>
+<h2>🍩 Our Snack Menu</h2>
+
+<div class="menu" id="menu"></div>
+
+</section>
+
+<footer>
+<strong>Teebayos Pastries</strong>
+<p>Bauchi, Nigeria</p>
+<p>Order directly through WhatsApp ❤️</p>
+</footer>
+
+<script>
+const phone = "2347085192808";
+
+const products = [
+["Pizza Doughnut","🍕"],
+["Milky Doughnut","🍩"],
+["Plain Doughnut","🍩"],
+["Galaxy Doughnut","🌌"],
+["Samosa","🥟"],
+["Spring Rolls","🥢"],
+["Milk Cake","🍰"]
+];
+
+function order(product){
+const message = "Hello Teebayos Pastries! I would like to order or ask about " + product + ".";
+window.open(
+"https://wa.me/" + phone + "?text=" + encodeURIComponent(message),
+"_blank"
+);
+}
+
+const menu = document.getElementById("menu");
+
+products.forEach(([name,emoji])=>{
+const card = document.createElement("div");
+card.className = "card";
+
+const food = document.createElement("div");
+food.className = "food";
+food.textContent = emoji;
+
+const title = document.createElement("h3");
+title.textContent = name;
+
+const button = document.createElement("button");
+button.textContent = "Order on WhatsApp";
+button.onclick = ()=>order(name);
+
+card.append(food,title,button);
+menu.appendChild(card);
+});
+</script>
+
+</body>
+</html>
