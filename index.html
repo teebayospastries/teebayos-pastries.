@@ -1,100 +1,34 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Teebayos Pastries</title>
-
+<meta name="description" content="Discover delicious doughnuts, samosas, spring rolls and milk cakes from Teebayos Pastries in Bauchi.">
+<title>Teebayos Pastries | Made With Love</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#fff8f5;
-color:#542d3b;
-}
-header{
-background:white;
-padding:20px;
-text-align:center;
-border-bottom:2px solid #e7c68b;
-}
-.logo{
-font-family:Georgia,serif;
-font-size:30px;
-font-weight:bold;
-color:#bd5279;
-}
-.hero{
-text-align:center;
-padding:55px 20px;
-background:linear-gradient(135deg,#f9d5e3,#fff6e6);
-}
-h1{
-font-family:Georgia,serif;
-font-size:clamp(36px,7vw,70px);
-margin:10px 0;
-}
-h2{
-font-family:Georgia,serif;
-text-align:center;
-}
-.hero p{
-font-size:18px;
-}
-button{
-background:#b84d76;
-color:white;
-border:0;
-padding:13px 22px;
-border-radius:30px;
-font-size:15px;
-cursor:pointer;
-}
-.menu{
-max-width:1200px;
-margin:auto;
-padding:25px 15px;
-}
-.card{
-background:white;
-border-radius:20px;
-padding:18px;
-margin:22px 0;
-box-shadow:0 5px 20px #542d3b15;
-}
-.pictures{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:8px;
-}
-.picture{
-border-radius:14px;
-overflow:hidden;
-background:#fbe6ed;
-}
-.picture svg{
-display:block;
-width:100%;
-height:auto;
-}
-.card h3{
-font-family:Georgia,serif;
-font-size:25px;
-margin:18px 0 10px;
-}
-footer{
-background:#542d3b;
-color:white;
-text-align:center;
-padding:30px;
-}
-a{color:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:#fff8f5;color:#542d3b}
+header{background:#fff;padding:18px 16px;text-align:center;border-bottom:2px solid #e7c68b;position:sticky;top:0;z-index:5}
+.logo{font-family:Georgia,serif;font-size:30px;font-weight:bold;color:#bd5279}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(135deg,#f9d5e3,#fff6e6)}
+.hero h1{font-family:Georgia,serif;font-size:clamp(36px,7vw,68px);margin:10px 0;color:#542d3b}
+.hero p{font-size:18px;line-height:1.6}
+button{background:#b84d76;color:white;border:0;padding:14px 23px;border-radius:30px;font-size:15px;font-weight:bold;cursor:pointer}
+.menu{max-width:1200px;margin:auto;padding:30px 16px}
+.menu>h2{text-align:center;font-family:Georgia,serif;font-size:32px}
+.card{background:white;border-radius:20px;padding:18px;margin:24px 0;box-shadow:0 5px 22px #542d3b18}
+.pictures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.picture{border-radius:14px;overflow:hidden;background:#fbe6ed;aspect-ratio:1/1}
+.picture img{width:100%;height:100%;object-fit:cover;display:block}
+.card h3{font-family:Georgia,serif;font-size:26px;margin:18px 0 8px}
+.card p{color:#765766;line-height:1.5}
+footer{background:#542d3b;color:white;text-align:center;padding:32px 18px;margin-top:35px}
+@media(max-width:600px){.pictures{gap:6px}.card{padding:12px}.card h3{font-size:22px}.hero{padding:48px 16px}}
 </style>
 </head>
-
 <body>
-
 <header>
 <div class="logo">Teebayos Pastries</div>
 <div>Made With Love ❤️</div>
@@ -102,10 +36,8 @@ a{color:inherit}
 
 <section class="hero">
 <h1>Teebayos Pastries</h1>
-<p>Delicious treats, made with love in Bauchi.</p>
-<button onclick="document.getElementById('menu').scrollIntoView()">
-Explore Our Menu
-</button>
+<p>Delicious treats, freshly made with love in Bauchi.</p>
+<button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Explore Our Menu</button>
 </section>
 
 <main class="menu" id="menu">
@@ -116,144 +48,43 @@ Explore Our Menu
 <footer>
 <h2>Teebayos Pastries</h2>
 <p>Bauchi, Nigeria</p>
-<p>Made With Love ❤️</p>
+<p>Fresh • Tasty • Made With Love ❤️</p>
 </footer>
 
 <script>
 const phone="2347085192808";
 
-const snacks=[
-"Pizza Doughnut",
-"Milky Doughnut",
-"Galaxy Doughnut",
-"Plain Doughnut",
-"Samosa",
-"Spring Rolls",
-"Milk Cake"
+const products=[
+{name:"Pizza Doughnut",photos:["145150","145209","145231"],description:"Triangular doughnuts with creamy white icing and colourful toppings."},
+{name:"Milky Doughnut",photos:["134130","134158","134237"],description:"Soft, fluffy doughnuts filled with creamy goodness."},
+{name:"Galaxy Doughnut",photos:["134425","134451","134552"],description:"Beautiful galaxy colours with a delicious sweet glaze."},
+{name:"Plain Doughnut",photos:["134628","134648","134725"],description:"Classic, soft and delicious golden doughnuts."},
+{name:"Samosa",photos:["134802","134818","134830"],description:"Crispy golden samosas with tasty savoury filling."},
+{name:"Spring Rolls",photos:["134911","134929","135026"],description:"Crispy spring rolls, perfect for every occasion."},
+{name:"Milk Cake",photos:["135140","135206","135232"],description:"Delicious creamy milk cake served in a cup."}
 ];
 
-function artwork(type,v){
-let shape="";
-
-if(type===0){
-shape=`
-<path d="M48 30 Q100 15 152 30
-L108 150 Q100 165 92 150Z"
-fill="#c47a32" stroke="#9b5625" stroke-width="4"/>
-<path d="M56 39 Q100 27 144 39
-L101 139Z" fill="#d9472d"/>
-<path d="M62 43 Q100 32 138 43
-L101 126Z" fill="#ffcf69"/>
-`;
-for(let i=0;i<8;i++){
-let x=78+(i%3)*20;
-let y=51+Math.floor(i/3)*21;
-shape+=`<circle cx="${x}" cy="${y}" r="7" fill="#b93d31"/>`;
-}
-}
-else if(type===1||type===2||type===3){
-let glaze=type===1?"#fff1d8":
-type===2?"#7650b7":"#e8aa58";
-shape=`
-<ellipse cx="100" cy="103" rx="72" ry="53"
-fill="#c47a32" stroke="#a35b24" stroke-width="4"/>
-<ellipse cx="100" cy="88" rx="70" ry="48"
-fill="${glaze}"/>
-<ellipse cx="100" cy="87" rx="23" ry="15"
-fill="#d69a60"/>
-<ellipse cx="100" cy="91" rx="16" ry="9"
-fill="#fbe6ed"/>
-`;
-if(type===2){
-for(let i=0;i<25;i++){
-let a=i*2.4;
-let x=100+Math.cos(a)*52;
-let y=88+Math.sin(a)*32;
-shape+=`<circle cx="${x}" cy="${y}" r="3"
-fill="${i%2?'#65c9ef':'#f8a5e8'}"/>`;
-}
-}
-}
-else if(type===4){
-shape=`
-<path d="M100 25 L174 140 Q100 163 26 140Z"
-fill="#d8933e" stroke="#a85e26" stroke-width="5"/>
-<path d="M100 37 L157 132 Q100 147 43 132Z"
-fill="#efb65d"/>
-<path d="M100 37 L100 130 L43 132"
-fill="none" stroke="#d18a37" stroke-width="3"/>
-`;
-}
-else if(type===5){
-for(let i=0;i<3;i++){
-shape+=`
-<g transform="translate(${i*20-20},${i*20-15}) rotate(-25 100 90)">
-<rect x="45" y="65" width="105" height="35"
-rx="12" fill="#d99139" stroke="#a76528" stroke-width="3"/>
-<path d="M55 69 L138 69" stroke="#f8c778" stroke-width="5"/>
-</g>`;
-}
-}
-else{
-shape=`
-<path d="M48 32 L152 32 L137 155
-Q100 168 63 155Z"
-fill="#ffffff" fill-opacity=".65"
-stroke="#b4a7aa" stroke-width="3"/>
-<path d="M57 82 L143 82 L134 149
-Q100 160 66 149Z" fill="#fff2d7"/>
-<path d="M61 62 L139 62 L135 105
-Q100 118 65 105Z" fill="#d99b51"/>
-<path d="M62 59 Q100 42 138 59
-L139 73 Q100 86 61 73Z" fill="#fff5de"/>
-<ellipse cx="100" cy="32" rx="52" ry="10"
-fill="#ffffff" fill-opacity=".5"
-stroke="#b4a7aa" stroke-width="3"/>
-<path d="M56 46 L68 140"
-stroke="white" stroke-width="5" opacity=".8"/>
-`;
-}
-
-return `
-<svg viewBox="0 0 200 180"
-xmlns="http://www.w3.org/2000/svg">
-<rect width="200" height="180"
-fill="${["#fce5ed","#fff0d9","#eadff7"][v]}"/>
-<g transform="translate(${v===1?5:0},0)
-rotate(${v===2?8:0} 100 90)">
-${shape}
-</g>
-</svg>`;
-}
-
 function order(product){
-let message="Hello Teebayos Pastries! I want to order "+product+".";
-window.open(
-"https://wa.me/"+phone+"?text="+encodeURIComponent(message),
-"_blank"
-);
+const message="Hello Teebayos Pastries! I want to order "+product+".";
+window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
 }
 
 const container=document.getElementById("products");
 
-snacks.forEach((name,i)=>{
-let card=document.createElement("div");
+products.forEach(product=>{
+const card=document.createElement("section");
 card.className="card";
-card.innerHTML=`
-<div class="pictures">
-${[0,1,2].map(v=>`
-<div class="picture">${artwork(i,v)}</div>
-`).join("")}
-</div>
-<h3>${name}</h3>
-<p>Freshly made with love.</p>
-<button onclick="order('${name}')">
-Order on WhatsApp
-</button>
-`;
+
+const pictures=product.photos.map((photo,index)=>{
+const filename="Screenshot%202026-12-31%20"+photo+".png";
+return '<div class="picture"><img src="'+filename+'" alt="'+product.name+' photo '+(index+1)+'" loading="lazy"></div>';
+}).join("");
+
+card.innerHTML='<div class="pictures">'+pictures+'</div><h3>'+product.name+'</h3><p>'+product.description+'</p><button type="button">Order on WhatsApp</button>';
+
+card.querySelector("button").addEventListener("click",()=>order(product.name));
 container.appendChild(card);
 });
 </script>
-
 </body>
 </html>
