@@ -5,388 +5,445 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#fff8f5">
-<meta name="description" content="Fresh and delicious treats from Teebayos Pastries, Bauchi.">
-<title>Teebayos Pastries | Freshly Made With Love</title>
+<title>Teebayos Pastries | Made With Love</title>
+<meta name="description" content="Discover delicious doughnuts, samosas, spring rolls and cakes from Teebayos Pastries.">
 
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#fffaf7;
- color:#392630;
+:root {
+  --pink: #d85b83;
+  --dark: #34232b;
+  --cream: #fff8f5;
+  --gold: #c49a54;
+  --muted: #806e75;
 }
-header{
- position:sticky;
- top:0;
- z-index:10;
- background:#fff;
- padding:15px 6%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- box-shadow:0 2px 15px #0000000c;
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--dark);
+  font-family: Arial, Helvetica, sans-serif;
 }
-.logo{
- font-family:Georgia,serif;
- font-size:23px;
- font-weight:bold;
- color:#b84d76;
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255,248,245,.96);
+  border-bottom: 1px solid #f0e2e3;
+  backdrop-filter: blur(12px);
 }
-nav a{
- text-decoration:none;
- color:#503642;
- margin-left:20px;
- font-size:14px;
- font-weight:bold;
+.nav {
+  max-width: 1180px;
+  margin: auto;
+  padding: 17px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
-.hero{
- padding:85px 7%;
- background:linear-gradient(120deg,#f9d9e5,#fff0d8);
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
+.logo {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: bold;
+  color: var(--pink);
+  letter-spacing: -.7px;
 }
-.hero-content{max-width:750px}
-.tag{
- color:#a5486d;
- font-size:13px;
- font-weight:bold;
- letter-spacing:3px;
- text-transform:uppercase;
+.logo span { color: var(--gold); }
+nav { display: flex; gap: 25px; }
+nav a {
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
 }
-.hero h1{
- font-family:Georgia,serif;
- font-size:clamp(42px,7vw,76px);
- line-height:1.08;
- margin:18px 0;
+nav a:hover { color: var(--pink); }
+.hero {
+  max-width: 1180px;
+  margin: auto;
+  padding: 85px 22px 75px;
+  text-align: center;
 }
-.hero p{
- color:#725866;
- font-size:17px;
- line-height:1.8;
+.eyebrow {
+  color: var(--pink);
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
 }
-.btn{
- display:inline-block;
- background:#b84d76;
- color:white;
- border:0;
- padding:15px 25px;
- border-radius:30px;
- text-decoration:none;
- font-weight:bold;
- cursor:pointer;
+.hero h1 {
+  max-width: 760px;
+  margin: 18px auto;
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -2px;
 }
-.btn:hover{background:#903758}
-.features{
- display:flex;
- justify-content:center;
- gap:35px;
- flex-wrap:wrap;
- padding:22px 10px;
- background:white;
- color:#785a68;
- font-size:13px;
+.hero h1 span { color: var(--pink); }
+.hero p {
+  max-width: 540px;
+  margin: 0 auto 28px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
 }
-.menu{
- max-width:1200px;
- margin:auto;
- padding:65px 20px;
+.primary-btn {
+  display: inline-block;
+  background: var(--pink);
+  color: white;
+  text-decoration: none;
+  padding: 15px 27px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 14px;
+  box-shadow: 0 8px 22px #d85b8330;
 }
-.section-heading{text-align:center;margin-bottom:35px}
-.section-heading h2{
- font-family:Georgia,serif;
- font-size:38px;
- margin:10px 0;
+.primary-btn:hover { background: #bd456e; }
+.intro-strip {
+  background: #f8e8e9;
+  padding: 17px 15px;
+  text-align: center;
+  color: #79505e;
+  font-size: 13px;
+  letter-spacing: .4px;
 }
-.section-heading p{color:#876f79}
-.products{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:24px;
+section { scroll-margin-top: 85px; }
+.products {
+  max-width: 1180px;
+  margin: auto;
+  padding: 75px 22px;
 }
-.card{
- background:white;
- border-radius:20px;
- overflow:hidden;
- box-shadow:0 5px 25px #42233310;
- transition:transform .25s,box-shadow .25s;
+.section-heading { text-align: center; margin-bottom: 38px; }
+.section-heading small {
+  color: var(--pink);
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 3px;
 }
-.card:hover{
- transform:translateY(-5px);
- box-shadow:0 12px 30px #42233318;
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 5vw, 47px);
+  margin: 12px 0;
 }
-.main-photo{
- width:100%;
- height:250px;
- object-fit:cover;
- display:block;
- background:#f7e5ec;
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
 }
-.card-content{padding:20px}
-.card h3{
- font-family:Georgia,serif;
- font-size:23px;
- margin:0 0 10px;
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
 }
-.card p{
- color:#806c75;
- font-size:14px;
- line-height:1.6;
- min-height:42px;
+.product-card {
+  background: white;
+  border: 1px solid #f0e5e5;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px #4b26300a;
+  transition: transform .2s, box-shadow .2s;
 }
-.card-actions{
- display:flex;
- align-items:center;
- gap:10px;
- flex-wrap:wrap;
- margin-top:18px;
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px #4b263018;
 }
-.order-btn{
- flex:1;
- text-align:center;
- padding:12px 14px;
- border-radius:25px;
- background:#b84d76;
- color:white;
- text-decoration:none;
- font-size:13px;
- font-weight:bold;
+.product-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: block;
+  object-fit: cover;
+  background: #f6eeee;
 }
-.view-btn{
- background:#f9e8ef;
- color:#9b4164;
- border:0;
- border-radius:25px;
- padding:12px 14px;
- cursor:pointer;
- font-weight:bold;
- font-size:12px;
+.card-content { padding: 19px; }
+.product-card h3 {
+  margin: 0 0 8px;
+  font-family: Georgia, serif;
+  font-size: 23px;
 }
-.gallery{
- display:none;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:8px;
- padding:0 15px 15px;
+.product-card p {
+  margin: 0 0 17px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
 }
-.gallery.open{display:grid}
-.gallery img{
- width:100%;
- height:125px;
- object-fit:cover;
- border-radius:10px;
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
 }
-.about{
- text-align:center;
- background:#f9e6ed;
- padding:60px 20px;
+.order-btn {
+  display: inline-block;
+  background: var(--pink);
+  color: white;
+  padding: 11px 16px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
 }
-.about h2{
- font-family:Georgia,serif;
- font-size:35px;
+.more-btn {
+  border: 0;
+  background: #f8e8ed;
+  color: #a34466;
+  padding: 11px 13px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
 }
-.about p{
- max-width:600px;
- margin:15px auto;
- color:#745965;
- line-height:1.8;
+.more-photos {
+  display: none;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  padding: 0 15px 16px;
 }
-.contact{
- text-align:center;
- padding:55px 20px;
- background:white;
+.more-photos.show { display: grid; }
+.more-photos img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #f6eeee;
 }
-.contact h2{
- font-family:Georgia,serif;
- font-size:34px;
+.about {
+  background: #f8e8e9;
+  padding: 75px 22px;
+  text-align: center;
 }
-footer{
- background:#392630;
- color:white;
- text-align:center;
- padding:35px 15px;
+.about-inner { max-width: 720px; margin: auto; }
+.about h2 {
+  font-family: Georgia, serif;
+  font-size: 42px;
+  margin: 12px 0;
 }
-footer p{color:#e8cbd7;font-size:13px}
-@media(max-width:850px){
- .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+.about p {
+  color: #795f68;
+  font-size: 15px;
+  line-height: 1.9;
 }
-@media(max-width:560px){
- header{padding:14px 4%}
- .logo{font-size:19px}
- nav a{margin-left:10px;font-size:12px}
- .hero{padding:65px 18px}
- .menu{padding:45px 12px}
- .products{grid-template-columns:1fr;gap:20px}
- .main-photo{height:260px}
- .section-heading h2{font-size:32px}
- .features{gap:12px}
+.contact {
+  padding: 75px 22px;
+  text-align: center;
+}
+.contact h2 {
+  font-family: Georgia, serif;
+  font-size: 40px;
+  margin: 12px 0;
+}
+.contact p { color: var(--muted); line-height: 1.8; }
+footer {
+  padding: 25px 15px;
+  text-align: center;
+  background: #34232b;
+  color: #f9e9ed;
+  font-size: 12px;
+}
+@media (max-width: 800px) {
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .nav { padding: 14px 16px; }
+  .logo { font-size: 21px; }
+  nav { gap: 13px; }
+  nav a { font-size: 12px; }
+  .hero { padding: 65px 20px; }
+  .product-grid { grid-template-columns: 1fr; gap: 20px; }
+  .products { padding: 55px 17px; }
+  .product-card { max-width: 430px; width: 100%; margin: auto; }
 }
 </style>
 </head>
 
 <body>
-
 <header>
- <div class="logo">Teebayos Pastries ❤️</div>
- <nav>
-  <a href="#menu">Menu</a>
-  <a href="#about">About</a>
-  <a href="#contact">Contact</a>
- </nav>
+  <div class="nav">
+    <div class="logo">Teebayos<span>.</span></div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#menu">Our Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
-<section class="hero">
- <div class="hero-content">
-  <span class="tag">Fresh • Tasty • Delicious</span>
-  <h1>A Little Sweetness In Every Bite.</h1>
-  <p>Discover delicious doughnuts, crispy samosas, spring rolls and creamy milk cakes, freshly made with love.</p>
-  <a href="#menu" class="btn">Explore Our Menu →</a>
- </div>
+<main>
+<section class="hero" id="home">
+  <div class="eyebrow">Freshly made with love</div>
+  <h1>A little sweetness<br>goes a <span>long way.</span></h1>
+  <p>Discover delicious treats made to brighten your day. Every bite is prepared with care, love and the finest ingredients.</p>
+  <a class="primary-btn" href="#menu">Explore Our Menu</a>
 </section>
 
-<div class="features">
- <span>❤️ Made With Love</span>
- <span>✨ Freshly Prepared</span>
- <span>🥐 Delicious Treats</span>
+<div class="intro-strip">
+  ✦ Delicious treats &nbsp; ✦ Made with love &nbsp; ✦ Happiness in every bite
 </div>
 
-<main class="menu" id="menu">
- <div class="section-heading">
-  <span class="tag">Our Collection</span>
-  <h2>Explore Our Treats</h2>
-  <p>Find your favourite and order something delicious.</p>
- </div>
- <div class="products" id="products"></div>
-</main>
+<section class="products" id="menu">
+  <div class="section-heading">
+    <small>Our collection</small>
+    <h2>Made to make you smile</h2>
+    <p>Find your favourite treat. Tap “More photos” to see more.</p>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
 
 <section class="about" id="about">
- <span class="tag">Our Story</span>
- <h2>Made With Love ❤️</h2>
- <p>At Teebayos Pastries, every treat is made to bring a little happiness to your day. Fresh, tasty and prepared with care.</p>
+  <div class="about-inner">
+    <div class="eyebrow">Our story</div>
+    <h2>Made With Love ❤️</h2>
+    <p>At Teebayos Pastries, we believe every treat should bring a little happiness. From our delicious doughnuts to our tasty snacks, we prepare every order with care and passion.</p>
+  </div>
 </section>
 
 <section class="contact" id="contact">
- <span class="tag">We'd Love To Hear From You</span>
- <h2>Ready To Order?</h2>
- <p>Send us a WhatsApp message and let's get your favourite treats ready.</p>
- <a class="btn" href="https://wa.me/2347085192808" target="_blank">Chat With Us on WhatsApp</a>
+  <div class="eyebrow">Let's make your day sweeter</div>
+  <h2>Ready to order?</h2>
+  <p>Send us a message on WhatsApp and let us prepare something delicious for you.</p>
+  <a class="primary-btn" href="https://wa.me/2347085192808?text=Hello%20Teebayos%20Pastries%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener">Order on WhatsApp</a>
 </section>
+</main>
 
 <footer>
- <h2>Teebayos Pastries</h2>
- <p>Bauchi, Nigeria</p>
- <p>Fresh • Tasty • Made With Love ❤️</p>
- <p>© 2026 Teebayos Pastries</p>
+  © 2026 Teebayos Pastries. Made with love ❤️
 </footer>
 
 <script>
-const phone="2347085192808";
-
-const products=[
- {
-  name:"Pizza Doughnut",
-  photos:["145150","145209","145231"],
-  description:"Triangular doughnuts with creamy white icing and colourful toppings."
- },
- {
-  name:"Milky Doughnut",
-  photos:["134130","134158","134237"],
-  description:"Soft, fluffy doughnuts filled with creamy goodness."
- },
- {
-  name:"Galaxy Doughnut",
-  photos:["134425","134451","134552"],
-  description:"Beautiful galaxy colours with a delicious sweet glaze."
- },
- {
-  name:"Plain Doughnut",
-  photos:["134628","134648","134725"],
-  description:"Classic, soft and delicious golden doughnuts."
- },
- {
-  name:"Samosa",
-  photos:["134802","134818","134830"],
-  description:"Crispy golden samosas with tasty savoury filling."
- },
- {
-  name:"Spring Rolls",
-  photos:["134911","134929","135026"],
-  description:"Crispy spring rolls, perfect for every occasion."
- },
- {
-  name:"Milk Cake",
-  photos:["135140","135206","135232"],
-  description:"Delicious creamy milk cake served in a cup."
- }
+const products = [
+  {
+    name: "Pizza Doughnut",
+    description: "A special doughnut treat with delicious white milk icing.",
+    photos: [
+      "Screenshot 2026-12-31 145150.png",
+      "Screenshot 2026-12-31 145209.png",
+      "Screenshot 2026-12-31 145231.png"
+    ]
+  },
+  {
+    name: "Milky Doughnut",
+    description: "Soft, sweet and delicious doughnuts made with love.",
+    photos: [
+      "Screenshot 2026-12-31 134130.png",
+      "Screenshot 2026-12-31 134158.png",
+      "Screenshot 2026-12-31 134237.png"
+    ]
+  },
+  {
+    name: "Galaxy Doughnut",
+    description: "Beautifully decorated doughnuts for a special sweet moment.",
+    photos: [
+      "Screenshot 2026-12-31 134425.png",
+      "Screenshot 2026-12-31 134451.png",
+      "Screenshot 2026-12-31 134552.png"
+    ]
+  },
+  {
+    name: "Plain Doughnut",
+    description: "Classic, soft and tasty doughnuts for every occasion.",
+    photos: [
+      "Screenshot 2026-12-31 134628.png",
+      "Screenshot 2026-12-31 134648.png",
+      "Screenshot 2026-12-31 134725.png"
+    ]
+  },
+  {
+    name: "Samosa",
+    description: "Crispy, golden and savoury bites full of flavour.",
+    photos: [
+      "Screenshot 2026-12-31 134802.png",
+      "Screenshot 2026-12-31 134818.png",
+      "Screenshot 2026-12-31 134830.png"
+    ]
+  },
+  {
+    name: "Spring Rolls",
+    description: "Crunchy and delicious snacks made for sharing.",
+    photos: [
+      "Screenshot 2026-12-31 134911.png",
+      "Screenshot 2026-12-31 134929.png",
+      "Screenshot 2026-12-31 135026.png"
+    ]
+  },
+  {
+    name: "Milk Cake",
+    description: "A sweet and creamy cake for your special moments.",
+    photos: [
+      "Screenshot 2026-12-31 135140.png",
+      "Screenshot 2026-12-31 135206.png",
+      "Screenshot 2026-12-31 135232.png"
+    ]
+  }
 ];
 
-function photoPath(number){
- return "Screenshot%202026-12-31%20"+number+".png";
-}
+const grid = document.getElementById("productGrid");
 
-const container=document.getElementById("products");
+products.forEach((product, index) => {
+  const card = document.createElement("article");
+  card.className = "product-card";
 
-products.forEach((product,index)=>{
- const card=document.createElement("article");
- card.className="card";
+  const firstPhoto = document.createElement("img");
+  firstPhoto.className = "product-photo";
+  firstPhoto.src = encodeURI(product.photos[0]);
+  firstPhoto.alt = product.name;
+  firstPhoto.loading = "lazy";
+  firstPhoto.decoding = "async";
 
- const image=document.createElement("img");
- image.className="main-photo";
- image.src=photoPath(product.photos[0]);
- image.alt=product.name;
- image.loading=index===0?"eager":"lazy";
- image.decoding="async";
+  const content = document.createElement("div");
+  content.className = "card-content";
 
- const content=document.createElement("div");
- content.className="card-content";
+  const heading = document.createElement("h3");
+  heading.textContent = product.name;
 
- const title=document.createElement("h3");
- title.textContent=product.name;
+  const description = document.createElement("p");
+  description.textContent = product.description;
 
- const description=document.createElement("p");
- description.textContent=product.description;
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
 
- const actions=document.createElement("div");
- actions.className="card-actions";
+  const order = document.createElement("a");
+  order.className = "order-btn";
+  order.textContent = "Order on WhatsApp";
+  order.href = "https://wa.me/2347085192808?text=" +
+    encodeURIComponent("Hello Teebayos Pastries, I would like to order " + product.name + ".");
+  order.target = "_blank";
+  order.rel = "noopener";
 
- const order=document.createElement("a");
- order.className="order-btn";
- order.textContent="Order Now ↗";
- order.href="https://wa.me/"+phone+"?text="+encodeURIComponent("Hello Teebayos Pastries! I want to order "+product.name+".");
- order.target="_blank";
- order.rel="noopener";
+  const more = document.createElement("button");
+  more.className = "more-btn";
+  more.textContent = "More photos +";
+  more.type = "button";
 
- const view=document.createElement("button");
- view.className="view-btn";
- view.textContent="View more photos +";
+  const gallery = document.createElement("div");
+  gallery.className = "more-photos";
 
- const gallery=document.createElement("div");
- gallery.className="gallery";
+  let galleryLoaded = false;
 
- view.addEventListener("click",()=>{
-  const opened=gallery.classList.toggle("open");
-  view.textContent=opened?"Hide photos −":"View more photos +";
+  more.addEventListener("click", () => {
+    if (!galleryLoaded) {
+      product.photos.slice(1).forEach((photo, photoIndex) => {
+        const image = document.createElement("img");
+        image.src = encodeURI(photo);
+        image.alt = product.name + " photo " + (photoIndex + 2);
+        image.loading = "lazy";
+        image.decoding = "async";
+        gallery.appendChild(image);
+      });
+      galleryLoaded = true;
+    }
 
-  if(opened && gallery.children.length===0){
-   product.photos.slice(1).forEach((number)=>{
-    const extra=document.createElement("img");
-    extra.src=photoPath(number);
-    extra.alt=product.name+" extra photo";
-    extra.loading="lazy";
-    extra.decoding="async";
-    gallery.appendChild(extra);
-   });
-  }
- });
+    gallery.classList.toggle("show");
+    more.textContent = gallery.classList.contains("show")
+      ? "Hide photos −"
+      : "More photos +";
+  });
 
- actions.append(order,view);
- content.append(title,description,actions);
- card.append(image,content,gallery);
- container.appendChild(card);
+  actions.append(order, more);
+  content.append(heading, description, actions);
+  card.append(firstPhoto, content, gallery);
+  grid.appendChild(card);
 });
 </script>
-
 </body>
 </html>
