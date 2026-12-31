@@ -4,87 +4,389 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Discover delicious doughnuts, samosas, spring rolls and milk cakes from Teebayos Pastries in Bauchi.">
-<title>Teebayos Pastries | Made With Love</title>
+<meta name="theme-color" content="#fff8f5">
+<meta name="description" content="Fresh and delicious treats from Teebayos Pastries, Bauchi.">
+<title>Teebayos Pastries | Freshly Made With Love</title>
+
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;background:#fff8f5;color:#542d3b}
-header{background:#fff;padding:18px 16px;text-align:center;border-bottom:2px solid #e7c68b;position:sticky;top:0;z-index:5}
-.logo{font-family:Georgia,serif;font-size:30px;font-weight:bold;color:#bd5279}
-.hero{text-align:center;padding:65px 20px;background:linear-gradient(135deg,#f9d5e3,#fff6e6)}
-.hero h1{font-family:Georgia,serif;font-size:clamp(36px,7vw,68px);margin:10px 0;color:#542d3b}
-.hero p{font-size:18px;line-height:1.6}
-button{background:#b84d76;color:white;border:0;padding:14px 23px;border-radius:30px;font-size:15px;font-weight:bold;cursor:pointer}
-.menu{max-width:1200px;margin:auto;padding:30px 16px}
-.menu>h2{text-align:center;font-family:Georgia,serif;font-size:32px}
-.card{background:white;border-radius:20px;padding:18px;margin:24px 0;box-shadow:0 5px 22px #542d3b18}
-.pictures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.picture{border-radius:14px;overflow:hidden;background:#fbe6ed;aspect-ratio:1/1}
-.picture img{width:100%;height:100%;object-fit:cover;display:block}
-.card h3{font-family:Georgia,serif;font-size:26px;margin:18px 0 8px}
-.card p{color:#765766;line-height:1.5}
-footer{background:#542d3b;color:white;text-align:center;padding:32px 18px;margin-top:35px}
-@media(max-width:600px){.pictures{gap:6px}.card{padding:12px}.card h3{font-size:22px}.hero{padding:48px 16px}}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#fffaf7;
+ color:#392630;
+}
+header{
+ position:sticky;
+ top:0;
+ z-index:10;
+ background:#fff;
+ padding:15px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ box-shadow:0 2px 15px #0000000c;
+}
+.logo{
+ font-family:Georgia,serif;
+ font-size:23px;
+ font-weight:bold;
+ color:#b84d76;
+}
+nav a{
+ text-decoration:none;
+ color:#503642;
+ margin-left:20px;
+ font-size:14px;
+ font-weight:bold;
+}
+.hero{
+ padding:85px 7%;
+ background:linear-gradient(120deg,#f9d9e5,#fff0d8);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+}
+.hero-content{max-width:750px}
+.tag{
+ color:#a5486d;
+ font-size:13px;
+ font-weight:bold;
+ letter-spacing:3px;
+ text-transform:uppercase;
+}
+.hero h1{
+ font-family:Georgia,serif;
+ font-size:clamp(42px,7vw,76px);
+ line-height:1.08;
+ margin:18px 0;
+}
+.hero p{
+ color:#725866;
+ font-size:17px;
+ line-height:1.8;
+}
+.btn{
+ display:inline-block;
+ background:#b84d76;
+ color:white;
+ border:0;
+ padding:15px 25px;
+ border-radius:30px;
+ text-decoration:none;
+ font-weight:bold;
+ cursor:pointer;
+}
+.btn:hover{background:#903758}
+.features{
+ display:flex;
+ justify-content:center;
+ gap:35px;
+ flex-wrap:wrap;
+ padding:22px 10px;
+ background:white;
+ color:#785a68;
+ font-size:13px;
+}
+.menu{
+ max-width:1200px;
+ margin:auto;
+ padding:65px 20px;
+}
+.section-heading{text-align:center;margin-bottom:35px}
+.section-heading h2{
+ font-family:Georgia,serif;
+ font-size:38px;
+ margin:10px 0;
+}
+.section-heading p{color:#876f79}
+.products{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:24px;
+}
+.card{
+ background:white;
+ border-radius:20px;
+ overflow:hidden;
+ box-shadow:0 5px 25px #42233310;
+ transition:transform .25s,box-shadow .25s;
+}
+.card:hover{
+ transform:translateY(-5px);
+ box-shadow:0 12px 30px #42233318;
+}
+.main-photo{
+ width:100%;
+ height:250px;
+ object-fit:cover;
+ display:block;
+ background:#f7e5ec;
+}
+.card-content{padding:20px}
+.card h3{
+ font-family:Georgia,serif;
+ font-size:23px;
+ margin:0 0 10px;
+}
+.card p{
+ color:#806c75;
+ font-size:14px;
+ line-height:1.6;
+ min-height:42px;
+}
+.card-actions{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:18px;
+}
+.order-btn{
+ flex:1;
+ text-align:center;
+ padding:12px 14px;
+ border-radius:25px;
+ background:#b84d76;
+ color:white;
+ text-decoration:none;
+ font-size:13px;
+ font-weight:bold;
+}
+.view-btn{
+ background:#f9e8ef;
+ color:#9b4164;
+ border:0;
+ border-radius:25px;
+ padding:12px 14px;
+ cursor:pointer;
+ font-weight:bold;
+ font-size:12px;
+}
+.gallery{
+ display:none;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;
+ padding:0 15px 15px;
+}
+.gallery.open{display:grid}
+.gallery img{
+ width:100%;
+ height:125px;
+ object-fit:cover;
+ border-radius:10px;
+}
+.about{
+ text-align:center;
+ background:#f9e6ed;
+ padding:60px 20px;
+}
+.about h2{
+ font-family:Georgia,serif;
+ font-size:35px;
+}
+.about p{
+ max-width:600px;
+ margin:15px auto;
+ color:#745965;
+ line-height:1.8;
+}
+.contact{
+ text-align:center;
+ padding:55px 20px;
+ background:white;
+}
+.contact h2{
+ font-family:Georgia,serif;
+ font-size:34px;
+}
+footer{
+ background:#392630;
+ color:white;
+ text-align:center;
+ padding:35px 15px;
+}
+footer p{color:#e8cbd7;font-size:13px}
+@media(max-width:850px){
+ .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ header{padding:14px 4%}
+ .logo{font-size:19px}
+ nav a{margin-left:10px;font-size:12px}
+ .hero{padding:65px 18px}
+ .menu{padding:45px 12px}
+ .products{grid-template-columns:1fr;gap:20px}
+ .main-photo{height:260px}
+ .section-heading h2{font-size:32px}
+ .features{gap:12px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">Teebayos Pastries</div>
-<div>Made With Love ❤️</div>
+ <div class="logo">Teebayos Pastries ❤️</div>
+ <nav>
+  <a href="#menu">Menu</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+ </nav>
 </header>
 
 <section class="hero">
-<h1>Teebayos Pastries</h1>
-<p>Delicious treats, freshly made with love in Bauchi.</p>
-<button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Explore Our Menu</button>
+ <div class="hero-content">
+  <span class="tag">Fresh • Tasty • Delicious</span>
+  <h1>A Little Sweetness In Every Bite.</h1>
+  <p>Discover delicious doughnuts, crispy samosas, spring rolls and creamy milk cakes, freshly made with love.</p>
+  <a href="#menu" class="btn">Explore Our Menu →</a>
+ </div>
 </section>
 
+<div class="features">
+ <span>❤️ Made With Love</span>
+ <span>✨ Freshly Prepared</span>
+ <span>🥐 Delicious Treats</span>
+</div>
+
 <main class="menu" id="menu">
-<h2>Our Delicious Snacks</h2>
-<div id="products"></div>
+ <div class="section-heading">
+  <span class="tag">Our Collection</span>
+  <h2>Explore Our Treats</h2>
+  <p>Find your favourite and order something delicious.</p>
+ </div>
+ <div class="products" id="products"></div>
 </main>
 
+<section class="about" id="about">
+ <span class="tag">Our Story</span>
+ <h2>Made With Love ❤️</h2>
+ <p>At Teebayos Pastries, every treat is made to bring a little happiness to your day. Fresh, tasty and prepared with care.</p>
+</section>
+
+<section class="contact" id="contact">
+ <span class="tag">We'd Love To Hear From You</span>
+ <h2>Ready To Order?</h2>
+ <p>Send us a WhatsApp message and let's get your favourite treats ready.</p>
+ <a class="btn" href="https://wa.me/2347085192808" target="_blank">Chat With Us on WhatsApp</a>
+</section>
+
 <footer>
-<h2>Teebayos Pastries</h2>
-<p>Bauchi, Nigeria</p>
-<p>Fresh • Tasty • Made With Love ❤️</p>
+ <h2>Teebayos Pastries</h2>
+ <p>Bauchi, Nigeria</p>
+ <p>Fresh • Tasty • Made With Love ❤️</p>
+ <p>© 2026 Teebayos Pastries</p>
 </footer>
 
 <script>
 const phone="2347085192808";
 
 const products=[
-{name:"Pizza Doughnut",photos:["145150","145209","145231"],description:"Triangular doughnuts with creamy white icing and colourful toppings."},
-{name:"Milky Doughnut",photos:["134130","134158","134237"],description:"Soft, fluffy doughnuts filled with creamy goodness."},
-{name:"Galaxy Doughnut",photos:["134425","134451","134552"],description:"Beautiful galaxy colours with a delicious sweet glaze."},
-{name:"Plain Doughnut",photos:["134628","134648","134725"],description:"Classic, soft and delicious golden doughnuts."},
-{name:"Samosa",photos:["134802","134818","134830"],description:"Crispy golden samosas with tasty savoury filling."},
-{name:"Spring Rolls",photos:["134911","134929","135026"],description:"Crispy spring rolls, perfect for every occasion."},
-{name:"Milk Cake",photos:["135140","135206","135232"],description:"Delicious creamy milk cake served in a cup."}
+ {
+  name:"Pizza Doughnut",
+  photos:["145150","145209","145231"],
+  description:"Triangular doughnuts with creamy white icing and colourful toppings."
+ },
+ {
+  name:"Milky Doughnut",
+  photos:["134130","134158","134237"],
+  description:"Soft, fluffy doughnuts filled with creamy goodness."
+ },
+ {
+  name:"Galaxy Doughnut",
+  photos:["134425","134451","134552"],
+  description:"Beautiful galaxy colours with a delicious sweet glaze."
+ },
+ {
+  name:"Plain Doughnut",
+  photos:["134628","134648","134725"],
+  description:"Classic, soft and delicious golden doughnuts."
+ },
+ {
+  name:"Samosa",
+  photos:["134802","134818","134830"],
+  description:"Crispy golden samosas with tasty savoury filling."
+ },
+ {
+  name:"Spring Rolls",
+  photos:["134911","134929","135026"],
+  description:"Crispy spring rolls, perfect for every occasion."
+ },
+ {
+  name:"Milk Cake",
+  photos:["135140","135206","135232"],
+  description:"Delicious creamy milk cake served in a cup."
+ }
 ];
 
-function order(product){
-const message="Hello Teebayos Pastries! I want to order "+product+".";
-window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
+function photoPath(number){
+ return "Screenshot%202026-12-31%20"+number+".png";
 }
 
 const container=document.getElementById("products");
 
-products.forEach(product=>{
-const card=document.createElement("section");
-card.className="card";
+products.forEach((product,index)=>{
+ const card=document.createElement("article");
+ card.className="card";
 
-const pictures=product.photos.map((photo,index)=>{
-const filename="Screenshot%202026-12-31%20"+photo+".png";
-return '<div class="picture"><img src="'+filename+'" alt="'+product.name+' photo '+(index+1)+'" loading="lazy"></div>';
-}).join("");
+ const image=document.createElement("img");
+ image.className="main-photo";
+ image.src=photoPath(product.photos[0]);
+ image.alt=product.name;
+ image.loading=index===0?"eager":"lazy";
+ image.decoding="async";
 
-card.innerHTML='<div class="pictures">'+pictures+'</div><h3>'+product.name+'</h3><p>'+product.description+'</p><button type="button">Order on WhatsApp</button>';
+ const content=document.createElement("div");
+ content.className="card-content";
 
-card.querySelector("button").addEventListener("click",()=>order(product.name));
-container.appendChild(card);
+ const title=document.createElement("h3");
+ title.textContent=product.name;
+
+ const description=document.createElement("p");
+ description.textContent=product.description;
+
+ const actions=document.createElement("div");
+ actions.className="card-actions";
+
+ const order=document.createElement("a");
+ order.className="order-btn";
+ order.textContent="Order Now ↗";
+ order.href="https://wa.me/"+phone+"?text="+encodeURIComponent("Hello Teebayos Pastries! I want to order "+product.name+".");
+ order.target="_blank";
+ order.rel="noopener";
+
+ const view=document.createElement("button");
+ view.className="view-btn";
+ view.textContent="View more photos +";
+
+ const gallery=document.createElement("div");
+ gallery.className="gallery";
+
+ view.addEventListener("click",()=>{
+  const opened=gallery.classList.toggle("open");
+  view.textContent=opened?"Hide photos −":"View more photos +";
+
+  if(opened && gallery.children.length===0){
+   product.photos.slice(1).forEach((number)=>{
+    const extra=document.createElement("img");
+    extra.src=photoPath(number);
+    extra.alt=product.name+" extra photo";
+    extra.loading="lazy";
+    extra.decoding="async";
+    gallery.appendChild(extra);
+   });
+  }
+ });
+
+ actions.append(order,view);
+ content.append(title,description,actions);
+ card.append(image,content,gallery);
+ container.appendChild(card);
 });
 </script>
+
 </body>
 </html>
