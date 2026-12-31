@@ -1,332 +1,258 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Teebayos Pastries | Made With Love</title>
-<meta name="description" content="Discover delicious doughnuts, samosas, spring rolls and cakes from Teebayos Pastries in Bauchi.">
-
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Teebayos Pastries</title>
 
 <style>
-:root{
---pink:#d96c91;
---dark:#542d3b;
---cream:#fff9f5;
---gold:#c49a58;
---light:#fce8ef;
-}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{
 margin:0;
-background:var(--cream);
-color:var(--dark);
-font-family:Poppins,sans-serif;
+font-family:Arial,sans-serif;
+background:#fff8f5;
+color:#542d3b;
 }
 header{
-padding:18px 7%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-background:#fff;
-position:sticky;
-top:0;
-z-index:10;
-box-shadow:0 3px 18px #0000000c;
+background:white;
+padding:20px;
+text-align:center;
+border-bottom:2px solid #e7c68b;
 }
 .logo{
-font-family:"Playfair Display",serif;
-font-size:25px;
-font-weight:700;
-color:var(--pink);
-}
-nav a{
-text-decoration:none;
-color:var(--dark);
-margin-left:22px;
-font-size:13px;
-font-weight:500;
+font-family:Georgia,serif;
+font-size:30px;
+font-weight:bold;
+color:#bd5279;
 }
 .hero{
-min-height:530px;
-display:flex;
-align-items:center;
-padding:65px 8%;
-background:
-linear-gradient(90deg,rgba(52,22,34,.78),rgba(52,22,34,.12)),
-url("https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=2000&q=90") center/cover;
-color:white;
+text-align:center;
+padding:55px 20px;
+background:linear-gradient(135deg,#f9d5e3,#fff6e6);
 }
-.hero-content{max-width:580px}
-.eyebrow{
-color:#f5d8b0;
-letter-spacing:4px;
-font-size:12px;
-font-weight:600;
-}
-.hero h1{
-font-family:"Playfair Display",serif;
-font-size:clamp(42px,7vw,75px);
-line-height:1.1;
-margin:18px 0;
-}
-.hero p{
-font-size:16px;
-line-height:1.9;
-max-width:460px;
-}
-.btn{
-display:inline-block;
-background:var(--pink);
-color:white;
-padding:14px 25px;
-border-radius:30px;
-text-decoration:none;
-font-weight:600;
-font-size:13px;
-border:0;
-cursor:pointer;
-transition:.2s;
-}
-.btn:hover{background:#b94f76;transform:translateY(-2px)}
-.section{padding:75px 7%}
-.section-title{text-align:center;margin-bottom:38px}
-.section-title span{
-color:var(--gold);
-font-size:11px;
-letter-spacing:4px;
-font-weight:600;
-}
-.section-title h2{
-font-family:"Playfair Display",serif;
-font-size:39px;
+h1{
+font-family:Georgia,serif;
+font-size:clamp(36px,7vw,70px);
 margin:10px 0;
 }
-.section-title p{color:#967b83;font-size:14px}
-.products{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:25px;
+h2{
+font-family:Georgia,serif;
+text-align:center;
+}
+.hero p{
+font-size:18px;
+}
+button{
+background:#b84d76;
+color:white;
+border:0;
+padding:13px 22px;
+border-radius:30px;
+font-size:15px;
+cursor:pointer;
+}
+.menu{
+max-width:1200px;
+margin:auto;
+padding:25px 15px;
 }
 .card{
 background:white;
-border-radius:17px;
-overflow:hidden;
-box-shadow:0 8px 28px #542d3b10;
-transition:.25s;
+border-radius:20px;
+padding:18px;
+margin:22px 0;
+box-shadow:0 5px 20px #542d3b15;
 }
-.card:hover{transform:translateY(-6px)}
-.card img{
-width:100%;
-height:220px;
-object-fit:cover;
-display:block;
-background:#f5e4e8;
-}
-.card-info{padding:20px}
-.card h3{
-font-family:"Playfair Display",serif;
-font-size:21px;
-margin:0 0 8px;
-}
-.card p{
-font-size:12px;
-color:#977d84;
-line-height:1.7;
-min-height:40px;
-}
-.card button{width:100%;margin-top:10px}
-.about{
-background:#f9e7ed;
+.pictures{
 display:grid;
-grid-template-columns:1fr 1fr;
-gap:45px;
-align-items:center;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
 }
-.about img{
+.picture{
+border-radius:14px;
+overflow:hidden;
+background:#fbe6ed;
+}
+.picture svg{
+display:block;
 width:100%;
-height:360px;
-object-fit:cover;
-border-radius:18px;
+height:auto;
 }
-.about h2{
-font-family:"Playfair Display",serif;
-font-size:39px;
-}
-.about p{line-height:2;color:#80616d;font-size:14px}
-.contact{
-text-align:center;
-background:#fff;
-}
-.contact h2{
-font-family:"Playfair Display",serif;
-font-size:38px;
+.card h3{
+font-family:Georgia,serif;
+font-size:25px;
+margin:18px 0 10px;
 }
 footer{
-background:#492b37;
+background:#542d3b;
 color:white;
 text-align:center;
-padding:35px 20px;
+padding:30px;
 }
-footer p{font-size:12px;color:#e9cbd6}
-footer strong{
-font-family:"Playfair Display",serif;
-font-size:25px;
-color:#f6c9d8;
-}
-@media(max-width:650px){
-header{padding:15px 5%}
-.logo{font-size:20px}
-nav a{margin-left:9px;font-size:11px}
-.hero{min-height:480px;padding:55px 7%}
-.hero h1{font-size:48px}
-.section{padding:55px 5%}
-.section-title h2{font-size:32px}
-.about{grid-template-columns:1fr}
-.about img{height:260px}
-.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card img{height:145px}
-.card-info{padding:12px}
-.card h3{font-size:17px}
-.card p{font-size:11px}
-.card .btn{padding:11px 8px;font-size:10px}
-}
+a{color:inherit}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">Teebayos Pastries ♡</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#menu">Our Menu</a>
-<a href="#contact">Contact</a>
-</nav>
+<div class="logo">Teebayos Pastries</div>
+<div>Made With Love ❤️</div>
 </header>
 
-<section class="hero" id="home">
-<div class="hero-content">
-<div class="eyebrow">BAKED WITH LOVE</div>
-<h1>A Little Sweetness Makes Life Beautiful.</h1>
-<p>Delicious doughnuts, tasty snacks and beautiful treats, freshly made to bring happiness to every bite.</p>
-<a class="btn" href="#menu">EXPLORE OUR MENU</a>
-</div>
+<section class="hero">
+<h1>Teebayos Pastries</h1>
+<p>Delicious treats, made with love in Bauchi.</p>
+<button onclick="document.getElementById('menu').scrollIntoView()">
+Explore Our Menu
+</button>
 </section>
 
-<section class="section" id="menu">
-<div class="section-title">
-<span>MADE FRESH FOR YOU</span>
-<h2>Our Delicious Treats</h2>
-<p>Find your favourite bites and order something special.</p>
-</div>
-
-<div class="products">
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85" alt="Fresh doughnuts">
-<div class="card-info">
-<h3>Pizza Doughnuts</h3>
-<p>Delicious doughnut treats made for special cravings.</p>
-<button class="btn" onclick="order('Pizza Doughnuts')">Order on WhatsApp</button>
-</div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=900&q=85" alt="Sweet pastries">
-<div class="card-info">
-<h3>Milky Doughnuts</h3>
-<p>Soft, sweet and full of delicious flavour.</p>
-<button class="btn" onclick="order('Milky Doughnuts')">Order on WhatsApp</button>
-</div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1551024506-0bcf1f4b7b8b?auto=format&fit=crop&w=900&q=85" alt="Glazed doughnuts">
-<div class="card-info">
-<h3>Plain Doughnuts</h3>
-<p>Classic doughnuts for every occasion.</p>
-<button class="btn" onclick="order('Plain Doughnuts')">Order on WhatsApp</button>
-</div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" alt="Decorated sweet treats">
-<div class="card-info">
-<h3>Galaxy Doughnuts</h3>
-<p>Beautifully decorated treats with a special touch.</p>
-<button class="btn" onclick="order('Galaxy Doughnuts')">Order on WhatsApp</button>
-</div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1603532648955-039310d9ed75?auto=format&fit=crop&w=900&q=85" alt="Samosa snacks">
-<div class="card-info">
-<h3>Samosas</h3>
-<p>Crispy, golden and delicious savoury bites.</p>
-<button class="btn" onclick="order('Samosas')">Order on WhatsApp</button>
-</div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85" alt="Fresh savoury snacks">
-<div class="card-info">
-<h3>Spring Rolls</h3>
-<p>Crunchy and tasty snacks for every gathering.</p>
-<button class="btn" onclick="order('Spring Rolls')">Order on WhatsApp</button>
-</div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" alt="Milk cake">
-<div class="card-info">
-<h3>Milk Cake</h3>
-<p>Soft, creamy and wonderfully sweet.</p>
-<button class="btn" onclick="order('Milk Cake')">Order on WhatsApp</button>
-</div>
-</div>
-
-</div>
-</section>
-
-<section class="section about">
-<div>
-<span style="color:#b58a4c;letter-spacing:3px;font-size:12px">A TASTE OF HAPPINESS</span>
-<h2>Every Bite Made With Love.</h2>
-<p>Welcome to Teebayos Pastries, where delicious treats meet beautiful moments. From sweet doughnuts to tasty savoury snacks, we make every order with care.</p>
-<a class="btn" href="#contact">PLACE AN ORDER</a>
-</div>
-<img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=85" alt="Freshly baked treats">
-</section>
-
-<section class="section contact" id="contact">
-<div class="section-title">
-<span>WE WOULD LOVE TO HEAR FROM YOU</span>
-<h2>Craving Something Delicious?</h2>
-<p>Send us a WhatsApp message to ask about our treats and place your order.</p>
-</div>
-<button class="btn" onclick="order('General enquiry')">CHAT WITH US ON WHATSAPP</button>
-<p style="font-size:12px;color:#967b83;margin-top:20px">Bauchi, Nigeria</p>
-</section>
+<main class="menu" id="menu">
+<h2>Our Delicious Snacks</h2>
+<div id="products"></div>
+</main>
 
 <footer>
-<strong>Teebayos Pastries ♡</strong>
-<p>Sweet moments. Delicious bites. Made with love.</p>
-<p>© 2026 Teebayos Pastries</p>
+<h2>Teebayos Pastries</h2>
+<p>Bauchi, Nigeria</p>
+<p>Made With Love ❤️</p>
 </footer>
 
 <script>
-const phone = "2347085192808";
+const phone="2347085192808";
+
+const snacks=[
+"Pizza Doughnut",
+"Milky Doughnut",
+"Galaxy Doughnut",
+"Plain Doughnut",
+"Samosa",
+"Spring Rolls",
+"Milk Cake"
+];
+
+function artwork(type,v){
+let shape="";
+
+if(type===0){
+shape=`
+<path d="M48 30 Q100 15 152 30
+L108 150 Q100 165 92 150Z"
+fill="#c47a32" stroke="#9b5625" stroke-width="4"/>
+<path d="M56 39 Q100 27 144 39
+L101 139Z" fill="#d9472d"/>
+<path d="M62 43 Q100 32 138 43
+L101 126Z" fill="#ffcf69"/>
+`;
+for(let i=0;i<8;i++){
+let x=78+(i%3)*20;
+let y=51+Math.floor(i/3)*21;
+shape+=`<circle cx="${x}" cy="${y}" r="7" fill="#b93d31"/>`;
+}
+}
+else if(type===1||type===2||type===3){
+let glaze=type===1?"#fff1d8":
+type===2?"#7650b7":"#e8aa58";
+shape=`
+<ellipse cx="100" cy="103" rx="72" ry="53"
+fill="#c47a32" stroke="#a35b24" stroke-width="4"/>
+<ellipse cx="100" cy="88" rx="70" ry="48"
+fill="${glaze}"/>
+<ellipse cx="100" cy="87" rx="23" ry="15"
+fill="#d69a60"/>
+<ellipse cx="100" cy="91" rx="16" ry="9"
+fill="#fbe6ed"/>
+`;
+if(type===2){
+for(let i=0;i<25;i++){
+let a=i*2.4;
+let x=100+Math.cos(a)*52;
+let y=88+Math.sin(a)*32;
+shape+=`<circle cx="${x}" cy="${y}" r="3"
+fill="${i%2?'#65c9ef':'#f8a5e8'}"/>`;
+}
+}
+}
+else if(type===4){
+shape=`
+<path d="M100 25 L174 140 Q100 163 26 140Z"
+fill="#d8933e" stroke="#a85e26" stroke-width="5"/>
+<path d="M100 37 L157 132 Q100 147 43 132Z"
+fill="#efb65d"/>
+<path d="M100 37 L100 130 L43 132"
+fill="none" stroke="#d18a37" stroke-width="3"/>
+`;
+}
+else if(type===5){
+for(let i=0;i<3;i++){
+shape+=`
+<g transform="translate(${i*20-20},${i*20-15}) rotate(-25 100 90)">
+<rect x="45" y="65" width="105" height="35"
+rx="12" fill="#d99139" stroke="#a76528" stroke-width="3"/>
+<path d="M55 69 L138 69" stroke="#f8c778" stroke-width="5"/>
+</g>`;
+}
+}
+else{
+shape=`
+<path d="M48 32 L152 32 L137 155
+Q100 168 63 155Z"
+fill="#ffffff" fill-opacity=".65"
+stroke="#b4a7aa" stroke-width="3"/>
+<path d="M57 82 L143 82 L134 149
+Q100 160 66 149Z" fill="#fff2d7"/>
+<path d="M61 62 L139 62 L135 105
+Q100 118 65 105Z" fill="#d99b51"/>
+<path d="M62 59 Q100 42 138 59
+L139 73 Q100 86 61 73Z" fill="#fff5de"/>
+<ellipse cx="100" cy="32" rx="52" ry="10"
+fill="#ffffff" fill-opacity=".5"
+stroke="#b4a7aa" stroke-width="3"/>
+<path d="M56 46 L68 140"
+stroke="white" stroke-width="5" opacity=".8"/>
+`;
+}
+
+return `
+<svg viewBox="0 0 200 180"
+xmlns="http://www.w3.org/2000/svg">
+<rect width="200" height="180"
+fill="${["#fce5ed","#fff0d9","#eadff7"][v]}"/>
+<g transform="translate(${v===1?5:0},0)
+rotate(${v===2?8:0} 100 90)">
+${shape}
+</g>
+</svg>`;
+}
 
 function order(product){
-const message = "Hello Teebayos Pastries! I would like to ask about " + product + ".";
+let message="Hello Teebayos Pastries! I want to order "+product+".";
 window.open(
-"https://wa.me/" + phone + "?text=" + encodeURIComponent(message),
+"https://wa.me/"+phone+"?text="+encodeURIComponent(message),
 "_blank"
 );
 }
+
+const container=document.getElementById("products");
+
+snacks.forEach((name,i)=>{
+let card=document.createElement("div");
+card.className="card";
+card.innerHTML=`
+<div class="pictures">
+${[0,1,2].map(v=>`
+<div class="picture">${artwork(i,v)}</div>
+`).join("")}
+</div>
+<h3>${name}</h3>
+<p>Freshly made with love.</p>
+<button onclick="order('${name}')">
+Order on WhatsApp
+</button>
+`;
+container.appendChild(card);
+});
 </script>
 
 </body>
