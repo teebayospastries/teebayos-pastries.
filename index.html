@@ -916,7 +916,15 @@ products.forEach((product, index) => {
     address.oninput = () => {
       addressValue = address.value;
     };
+const phone = document.createElement("input");
+phone.type = "tel";
+phone.placeholder = "Enter customer phone number";
+phone.className = "box-select";
+phone.style.width = "100%";
+phone.style.marginTop = "10px";
+phone.required = true;
 
+address.after(phone);
     checkout.querySelector("#whatsappOrder").onclick = () => {
       if (!method.value) {
         alert("Please choose Pickup or Delivery.");
@@ -929,7 +937,11 @@ products.forEach((product, index) => {
         address.focus();
         return;
       }
-
+if (!phone.value.trim()) {
+  alert("Please enter your phone number.");
+  phone.focus();
+  return;
+}
       let message = "Hello Teebayos Pastries! I want to order:\n\n";
 
       message += basket.map(item =>
@@ -940,7 +952,7 @@ products.forEach((product, index) => {
       ).join("\n");
 
       message += "\n\nOrder method: " + method.value;
-
+message += "\nCustomer phone: " + phone.value.trim();
       if (method.value === "Delivery") {
         message += "\nAddress: " + address.value.trim();
       }
