@@ -583,5 +583,56 @@ products.forEach((product, index) => {
   grid.appendChild(card);
 });
 </script>
-</body>
+<script>
+const basket = {};
+
+const cartButton = document.createElement("button");
+cartButton.textContent = "🛒 My Cart (0)";
+cartButton.style.cssText = `
+position:fixed;bottom:20px;right:20px;
+background:#c7a56a;color:#21140f;
+border:0;border-radius:30px;padding:15px 22px;
+font-weight:bold;cursor:pointer;z-index:1000;
+box-shadow:0 4px 15px #0003;`;
+document.body.appendChild(cartButton);
+
+document.querySelectorAll(".order-btn").forEach(btn => {
+  const name = btn.closest(".product-card")
+    .querySelector("h3").textContent;
+
+  btn.textContent = "Add to box +";
+  btn.onclick = e => {
+    e.preventDefault();
+    basket[name] = (basket[name] || 0) + 1;
+    updateCart();
+  };
+});
+
+function updateCart() {
+  const total = Object.values(basket)
+    .reduce((a,b) => a+b, 0);
+  cartButton.textContent = "🛒 My Cart (" + total + ")";
+}
+
+cartButton.onclick = () => {
+  const items = Object.entries(basket)
+    .filter(([name, qty]) => qty > 0);
+
+  if (!items.length) {
+    alert("Your pastry box is empty!");
+    return;
+  }
+
+  const message = "Hello Teebayos Pastries! I want to order:\n"
+    + items.map(([name, qty]) => name + " x " + qty).join("\n")
+    + "\nPlease confirm availability and price.";
+
+  if (confirm(items.map(([name, qty]) =>
+    name + " x " + qty).join("\n") +
+    "\n\nSend order to WhatsApp?")) {
+    window.open("https://wa.me/2347085192808?text="
+      + encodeURIComponent(message), "_blank");
+  }
+};
+</script></body>
 </html>
