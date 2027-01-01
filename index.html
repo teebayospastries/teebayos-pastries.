@@ -695,12 +695,11 @@ products.forEach((product, index) => {
 
 <script>
 (() => {
-  const basket = {};
+  const basket = [];
 
   const cartButton = document.createElement("button");
   cartButton.id = "newCart";
   cartButton.type = "button";
-  cartButton.textContent = "🛒 My Cart (0)";
   document.body.appendChild(cartButton);
 
   const panel = document.createElement("div");
@@ -708,10 +707,40 @@ products.forEach((product, index) => {
   panel.hidden = true;
   document.body.appendChild(panel);
 
+  let methodValue = "";
+  let addressValue = "";
+
   function updateCart() {
-    const total = Object.values(basket)
-      .reduce((a, b) => a + b, 0);
+    const total = basket.reduce(
+      (sum, item) => sum + item.qty, 0
+    );
     cartButton.textContent = "🛒 My Cart (" + total + ")";
+  }
+
+  function boxOptions(value) {
+    const select = document.createElement("select");
+    select.className = "box-select";
+
+    for (let i = 1; i <= 10; i++) {
+      const option = document.createElement("option");
+      option.value = i;
+      option.textContent = "Box of " + i;
+      select.appendChild(option);
+    }
+
+    select.value = value;
+    return select;
+  }
+
+  function numberField(value) {
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = "1";
+    input.step = "1";
+    input.required = true;
+    input.value = value;
+    input.className = "box-select";
+    return input;
   }
 
   document.querySelectorAll(".product-card").forEach(card => {
@@ -719,27 +748,10 @@ products.forEach((product, index) => {
     const order = card.querySelector(".order-btn");
     const doughnut = name.toLowerCase().includes("doughnut");
 
-    let field;
+    const field = doughnut
+      ? boxOptions(1)
+      : numberField(1);
 
-    if (doughnut) {
-      field = document.createElement("select");
-
-      for (let i = 1; i <= 10; i++) {
-        const option = document.createElement("option");
-        option.value = i;
-        option.textContent = "Box of " + i;
-        field.appendChild(option);
-      }
-    } else {
-      field = document.createElement("input");
-      field.type = "number";
-      field.min = "1";
-      field.step = "1";
-      field.value = "1";
-      field.placeholder = "Number of pieces";
-    }
-
-    field.className = "box-select";
     field.style.width = "100%";
     field.setAttribute("aria-label",
       doughnut ? "Box size" : "Number of pieces");
@@ -751,14 +763,27 @@ products.forEach((product, index) => {
       e.preventDefault();
       if (!field.reportValidity()) return;
 
-      const label = doughnut
-        ? name + " — Box of " + field.value
-        : name + " — " + field.value + " pcs";
+      const amount = Number(field.value);
+      const existing = basket.find(item =>
+        item.name === name &&
+        item.doughnut === doughnut &&
+        item.amount === amount
+      );
 
-      basket[label] = (basket[label] || 0) + 1;
+      if (existing) {
+        existing.qty++;
+      } else {
+        basket.push({
+          name,
+          doughnut,
+          amount,
+          qty: 1
+        });
+      }
+
       updateCart();
-
       order.textContent = "Added ✓";
+
       setTimeout(() => {
         order.textContent = "Add to cart +";
       }, 900);
@@ -781,53 +806,77 @@ products.forEach((product, index) => {
     panel.querySelector("#closeCart").onclick =
       () => panel.hidden = true;
 
-    const items = Object.entries(basket);
-
-    if (!items.length) {
+    if (!basket.length) {
       list.textContent = "Your cart is empty.";
       return;
     }
 
-    items.forEach(([name, qty]) => {
-      const item = document.createElement("div");
-      item.className = "cart-item";
+    basket.forEach((item, index) => {
+      const row = document.createElement("div");
+      row.className = "cart-item";
 
       const title = document.createElement("strong");
-      title.textContent = name + " × " + qty;
-      item.appendChild(title);
+      title.textContent = item.name;
+      row.appendChild(title);
 
       const controls = document.createElement("div");
       controls.className = "cart-controls";
+      controls.style.flexWrap = "wrap";
 
-      const minus = document.createElement("button");
-      minus.textContent = "−";
-      minus.onclick = () => {
-        basket[name]--;
-        if (basket[name] <= 0) delete basket[name];
-        updateCart();
-        showCart();
+      const label = document.createElement("label");
+      label.textContent = item.doughnut
+        ? "Box size: " : "Pieces: ";
+
+      const field = item.doughnut
+        ? boxOptions(item.amount)
+        : numberField(item.amount);
+
+      field.style.width = "110px";
+
+      field.onchange = () => {
+        if (field.reportValidity()) {
+          item.amount = Number(field.value);
+        } else {
+          field.value = item.amount;
+        }
       };
 
-      const plus = document.createElement("button");
-      plus.textContent = "+";
-      plus.onclick = () => {
-        basket[name]++;
-        updateCart();
-        showCart();
-      };
+      label.appendChild(field);
+      controls.appendChild(label);
+
+      if (item.doughnut) {
+        const qtyLabel = document.createElement("label");
+        qtyLabel.textContent = "Boxes: ";
+
+        const qty = numberField(item.qty);
+        qty.style.width = "65px";
+
+        qty.onchange = () => {
+          if (qty.reportValidity()) {
+            item.qty = Number(qty.value);
+            updateCart();
+          } else {
+            qty.value = item.qty;
+          }
+        };
+
+        qtyLabel.appendChild(qty);
+        controls.appendChild(qtyLabel);
+      }
 
       const remove = document.createElement("button");
-      remove.textContent = "Delete";
       remove.className = "cart-remove";
+      remove.textContent = "Delete";
+
       remove.onclick = () => {
-        delete basket[name];
+        basket.splice(index, 1);
         updateCart();
         showCart();
       };
 
-      controls.append(minus, plus, remove);
-      item.appendChild(controls);
-      list.appendChild(item);
+      controls.appendChild(remove);
+      row.appendChild(controls);
+      list.appendChild(row);
     });
 
     const checkout = document.createElement("div");
@@ -855,9 +904,17 @@ products.forEach((product, index) => {
     const method = checkout.querySelector("#method");
     const address = checkout.querySelector("#address");
 
+    method.value = methodValue;
+    address.value = addressValue;
+    address.hidden = methodValue !== "Delivery";
+
     method.onchange = () => {
+      methodValue = method.value;
       address.hidden = method.value !== "Delivery";
-      address.required = method.value === "Delivery";
+    };
+
+    address.oninput = () => {
+      addressValue = address.value;
     };
 
     checkout.querySelector("#whatsappOrder").onclick = () => {
@@ -875,9 +932,12 @@ products.forEach((product, index) => {
 
       let message = "Hello Teebayos Pastries! I want to order:\n\n";
 
-      message += Object.entries(basket)
-        .map(([name, qty]) => name + " × " + qty)
-        .join("\n");
+      message += basket.map(item =>
+        item.doughnut
+          ? item.name + " — Box of " + item.amount +
+            " × " + item.qty
+          : item.name + " — " + item.amount + " pcs"
+      ).join("\n");
 
       message += "\n\nOrder method: " + method.value;
 
@@ -900,6 +960,8 @@ products.forEach((product, index) => {
   panel.onclick = e => {
     if (e.target === panel) panel.hidden = true;
   };
+
+  updateCart();
 })();
 </script></body>
 </html>
