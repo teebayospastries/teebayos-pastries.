@@ -694,164 +694,212 @@ products.forEach((product, index) => {
 </style>
 
 <script>
-const basket = {};
+(() => {
+  const basket = {};
 
-const cartButton = document.createElement("button");
-cartButton.id = "newCart";
-cartButton.textContent = "🛒 My Cart (0)";
-document.body.appendChild(cartButton);
+  const cartButton = document.createElement("button");
+  cartButton.id = "newCart";
+  cartButton.type = "button";
+  cartButton.textContent = "🛒 My Cart (0)";
+  document.body.appendChild(cartButton);
 
-const panel = document.createElement("div");
-panel.id = "cartPanel";
-panel.hidden = true;
-document.body.appendChild(panel);
+  const panel = document.createElement("div");
+  panel.id = "cartPanel";
+  panel.hidden = true;
+  document.body.appendChild(panel);
 
-document.querySelectorAll(".product-card").forEach(card => {
-  const name = card.querySelector("h3").textContent;
-  const order = card.querySelector(".order-btn");
-  const isDoughnut = name.toLowerCase().includes("doughnut");
-  let select = null;
+  function updateCart() {
+    const total = Object.values(basket)
+      .reduce((a, b) => a + b, 0);
+    cartButton.textContent = "🛒 My Cart (" + total + ")";
+  }
 
-  if (isDoughnut) {
-    select = document.createElement("select");
-    select.className = "box-select";
-    select.setAttribute("aria-label", "Choose box size");
+  document.querySelectorAll(".product-card").forEach(card => {
+    const name = card.querySelector("h3").textContent;
+    const order = card.querySelector(".order-btn");
+    const doughnut = name.toLowerCase().includes("doughnut");
 
-    for (let i = 1; i <= 10; i++) {
-      const option = document.createElement("option");
-      option.value = i;
-      option.textContent = "Box of " + i;
-      select.appendChild(option);
+    let field;
+
+    if (doughnut) {
+      field = document.createElement("select");
+
+      for (let i = 1; i <= 10; i++) {
+        const option = document.createElement("option");
+        option.value = i;
+        option.textContent = "Box of " + i;
+        field.appendChild(option);
+      }
+    } else {
+      field = document.createElement("input");
+      field.type = "number";
+      field.min = "1";
+      field.step = "1";
+      field.value = "1";
+      field.placeholder = "Number of pieces";
     }
 
-    order.before(select);
-  }
+    field.className = "box-select";
+    field.style.width = "100%";
+    field.setAttribute("aria-label",
+      doughnut ? "Box size" : "Number of pieces");
 
-  order.textContent = "Add to box +";
+    order.before(field);
+    order.textContent = "Add to cart +";
 
-  order.onclick = e => {
-    e.preventDefault();
+    order.onclick = e => {
+      e.preventDefault();
+      if (!field.reportValidity()) return;
 
-    const label = name + (select
-      ? " — Box of " + select.value
-      : "");
+      const label = doughnut
+        ? name + " — Box of " + field.value
+        : name + " — " + field.value + " pcs";
 
-    basket[label] = (basket[label] || 0) + 1;
-    updateCart();
-
-    order.textContent = "Added ✓";
-    setTimeout(() => {
-      order.textContent = "Add to box +";
-    }, 900);
-  };
-});
-
-function updateCart() {
-  const total = Object.values(basket)
-    .reduce((a, b) => a + b, 0);
-
-  cartButton.textContent = "🛒 My Cart (" + total + ")";
-}
-
-function showCart() {
-  panel.hidden = false;
-  panel.innerHTML = "";
-
-  const content = document.createElement("div");
-  content.className = "cart-content";
-  panel.appendChild(content);
-
-  const heading = document.createElement("h2");
-  heading.textContent = "🛒 My Cart";
-  content.appendChild(heading);
-
-  const close = document.createElement("button");
-  close.textContent = "Close ✕";
-  close.onclick = () => panel.hidden = true;
-  content.appendChild(close);
-
-  const items = Object.entries(basket);
-
-  if (!items.length) {
-    const empty = document.createElement("p");
-    empty.textContent = "Your cart is empty.";
-    content.appendChild(empty);
-    return;
-  }
-
-  items.forEach(([name, qty]) => {
-    const item = document.createElement("div");
-    item.className = "cart-item";
-
-    const title = document.createElement("strong");
-    title.textContent = name;
-    item.appendChild(title);
-
-    const controls = document.createElement("div");
-    controls.className = "cart-controls";
-
-    const minus = document.createElement("button");
-    minus.textContent = "−";
-    minus.onclick = () => {
-      basket[name]--;
-      if (basket[name] <= 0) delete basket[name];
+      basket[label] = (basket[label] || 0) + 1;
       updateCart();
-      showCart();
+
+      order.textContent = "Added ✓";
+      setTimeout(() => {
+        order.textContent = "Add to cart +";
+      }, 900);
     };
-
-    const count = document.createElement("span");
-    count.textContent = qty;
-
-    const plus = document.createElement("button");
-    plus.textContent = "+";
-    plus.onclick = () => {
-      basket[name]++;
-      updateCart();
-      showCart();
-    };
-
-    const remove = document.createElement("button");
-    remove.className = "cart-remove";
-    remove.textContent = "Delete";
-    remove.onclick = () => {
-      delete basket[name];
-      updateCart();
-      showCart();
-    };
-
-    controls.append(minus, count, plus, remove);
-    item.appendChild(controls);
-    content.appendChild(item);
   });
 
-  const checkout = document.createElement("button");
-  checkout.className = "cart-gold";
-  checkout.style.marginTop = "18px";
-  checkout.style.width = "100%";
-  checkout.textContent = "Order on WhatsApp";
+  function showCart() {
+    panel.hidden = false;
+    panel.innerHTML = `
+      <div class="cart-content">
+        <h2>🛒 My Cart</h2>
+        <button id="closeCart">Close ✕</button>
+        <div id="cartItems"></div>
+      </div>
+    `;
 
-  checkout.onclick = () => {
-    const message =
-      "Hello Teebayos Pastries! I want to order:\n\n" +
-      Object.entries(basket)
+    const content = panel.querySelector(".cart-content");
+    const list = panel.querySelector("#cartItems");
+
+    panel.querySelector("#closeCart").onclick =
+      () => panel.hidden = true;
+
+    const items = Object.entries(basket);
+
+    if (!items.length) {
+      list.textContent = "Your cart is empty.";
+      return;
+    }
+
+    items.forEach(([name, qty]) => {
+      const item = document.createElement("div");
+      item.className = "cart-item";
+
+      const title = document.createElement("strong");
+      title.textContent = name + " × " + qty;
+      item.appendChild(title);
+
+      const controls = document.createElement("div");
+      controls.className = "cart-controls";
+
+      const minus = document.createElement("button");
+      minus.textContent = "−";
+      minus.onclick = () => {
+        basket[name]--;
+        if (basket[name] <= 0) delete basket[name];
+        updateCart();
+        showCart();
+      };
+
+      const plus = document.createElement("button");
+      plus.textContent = "+";
+      plus.onclick = () => {
+        basket[name]++;
+        updateCart();
+        showCart();
+      };
+
+      const remove = document.createElement("button");
+      remove.textContent = "Delete";
+      remove.className = "cart-remove";
+      remove.onclick = () => {
+        delete basket[name];
+        updateCart();
+        showCart();
+      };
+
+      controls.append(minus, plus, remove);
+      item.appendChild(controls);
+      list.appendChild(item);
+    });
+
+    const checkout = document.createElement("div");
+    checkout.innerHTML = `
+      <h3>Order method</h3>
+      <select id="method" class="box-select"
+        style="width:100%">
+        <option value="">Choose an option</option>
+        <option value="Pickup">Pickup</option>
+        <option value="Delivery">Delivery</option>
+      </select>
+
+      <input id="address" class="box-select"
+        placeholder="Enter delivery address"
+        style="width:100%;margin-top:10px" hidden>
+
+      <button id="whatsappOrder" class="cart-gold"
+        style="width:100%;margin-top:15px">
+        Order on WhatsApp
+      </button>
+    `;
+
+    content.appendChild(checkout);
+
+    const method = checkout.querySelector("#method");
+    const address = checkout.querySelector("#address");
+
+    method.onchange = () => {
+      address.hidden = method.value !== "Delivery";
+      address.required = method.value === "Delivery";
+    };
+
+    checkout.querySelector("#whatsappOrder").onclick = () => {
+      if (!method.value) {
+        alert("Please choose Pickup or Delivery.");
+        return;
+      }
+
+      if (method.value === "Delivery" &&
+          !address.value.trim()) {
+        alert("Please enter your delivery address.");
+        address.focus();
+        return;
+      }
+
+      let message = "Hello Teebayos Pastries! I want to order:\n\n";
+
+      message += Object.entries(basket)
         .map(([name, qty]) => name + " × " + qty)
-        .join("\n") +
-      "\n\nPlease confirm availability and price.";
+        .join("\n");
 
-    window.open(
-      "https://wa.me/2347085192808?text=" +
-      encodeURIComponent(message),
-      "_blank"
-    );
+      message += "\n\nOrder method: " + method.value;
+
+      if (method.value === "Delivery") {
+        message += "\nAddress: " + address.value.trim();
+      }
+
+      message += "\n\nPlease confirm availability and price.";
+
+      window.open(
+        "https://wa.me/2347085192808?text=" +
+        encodeURIComponent(message),
+        "_blank"
+      );
+    };
+  }
+
+  cartButton.onclick = showCart;
+
+  panel.onclick = e => {
+    if (e.target === panel) panel.hidden = true;
   };
-
-  content.appendChild(checkout);
-}
-
-cartButton.onclick = showCart;
-
-panel.onclick = e => {
-  if (e.target === panel) panel.hidden = true;
-};
+})();
 </script></body>
 </html>
