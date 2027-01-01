@@ -584,55 +584,274 @@ products.forEach((product, index) => {
 });
 </script>
 <script>
+<style>
+@media (max-width: 600px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  .product-card {
+    min-width: 0;
+    width: 100%;
+  }
+  .card-content {
+    padding: 10px !important;
+  }
+  .card-content h3 {
+    font-size: 18px !important;
+  }
+  .card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .card-actions button,
+  .card-actions a,
+  .box-select {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 12px;
+  }
+}
+
+.box-select {
+  padding: 10px;
+  border: 1px solid #c7a56a;
+  border-radius: 8px;
+  background: #fffaf2;
+  color: #342016;
+}
+
+#newCart {
+  position: fixed;
+  bottom: 18px;
+  right: 15px;
+  background: #c7a56a;
+  color: #21140f;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 20px;
+  font-weight: bold;
+  z-index: 1000;
+  cursor: pointer;
+  box-shadow: 0 4px 15px #0003;
+}
+
+#cartPanel {
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+#cartPanel[hidden] {
+  display: none;
+}
+
+.cart-content {
+  background: #fffaf2;
+  color: #342016;
+  border-radius: 20px;
+  padding: 20px;
+  width: 100%;
+  max-width: 420px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.cart-item {
+  padding: 14px 0;
+  border-bottom: 1px solid #d8c7ad;
+}
+
+.cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cart-content button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cart-gold {
+  background: #c7a56a;
+  color: #21140f;
+}
+
+.cart-remove {
+  background: #ffe1dc;
+  color: #a32121;
+}
+</style>
+
+<script>
 const basket = {};
 
 const cartButton = document.createElement("button");
+cartButton.id = "newCart";
 cartButton.textContent = "🛒 My Cart (0)";
-cartButton.style.cssText = `
-position:fixed;bottom:20px;right:20px;
-background:#c7a56a;color:#21140f;
-border:0;border-radius:30px;padding:15px 22px;
-font-weight:bold;cursor:pointer;z-index:1000;
-box-shadow:0 4px 15px #0003;`;
 document.body.appendChild(cartButton);
 
-document.querySelectorAll(".order-btn").forEach(btn => {
-  const name = btn.closest(".product-card")
-    .querySelector("h3").textContent;
+const panel = document.createElement("div");
+panel.id = "cartPanel";
+panel.hidden = true;
+document.body.appendChild(panel);
 
-  btn.textContent = "Add to box +";
-  btn.onclick = e => {
+document.querySelectorAll(".product-card").forEach(card => {
+  const name = card.querySelector("h3").textContent;
+  const order = card.querySelector(".order-btn");
+  const isDoughnut = name.toLowerCase().includes("doughnut");
+  let select = null;
+
+  if (isDoughnut) {
+    select = document.createElement("select");
+    select.className = "box-select";
+    select.setAttribute("aria-label", "Choose box size");
+
+    for (let i = 1; i <= 10; i++) {
+      const option = document.createElement("option");
+      option.value = i;
+      option.textContent = "Box of " + i;
+      select.appendChild(option);
+    }
+
+    order.before(select);
+  }
+
+  order.textContent = "Add to box +";
+
+  order.onclick = e => {
     e.preventDefault();
-    basket[name] = (basket[name] || 0) + 1;
+
+    const label = name + (select
+      ? " — Box of " + select.value
+      : "");
+
+    basket[label] = (basket[label] || 0) + 1;
     updateCart();
+
+    order.textContent = "Added ✓";
+    setTimeout(() => {
+      order.textContent = "Add to box +";
+    }, 900);
   };
 });
 
 function updateCart() {
   const total = Object.values(basket)
-    .reduce((a,b) => a+b, 0);
+    .reduce((a, b) => a + b, 0);
+
   cartButton.textContent = "🛒 My Cart (" + total + ")";
 }
 
-cartButton.onclick = () => {
-  const items = Object.entries(basket)
-    .filter(([name, qty]) => qty > 0);
+function showCart() {
+  panel.hidden = false;
+  panel.innerHTML = "";
+
+  const content = document.createElement("div");
+  content.className = "cart-content";
+  panel.appendChild(content);
+
+  const heading = document.createElement("h2");
+  heading.textContent = "🛒 My Cart";
+  content.appendChild(heading);
+
+  const close = document.createElement("button");
+  close.textContent = "Close ✕";
+  close.onclick = () => panel.hidden = true;
+  content.appendChild(close);
+
+  const items = Object.entries(basket);
 
   if (!items.length) {
-    alert("Your pastry box is empty!");
+    const empty = document.createElement("p");
+    empty.textContent = "Your cart is empty.";
+    content.appendChild(empty);
     return;
   }
 
-  const message = "Hello Teebayos Pastries! I want to order:\n"
-    + items.map(([name, qty]) => name + " x " + qty).join("\n")
-    + "\nPlease confirm availability and price.";
+  items.forEach(([name, qty]) => {
+    const item = document.createElement("div");
+    item.className = "cart-item";
 
-  if (confirm(items.map(([name, qty]) =>
-    name + " x " + qty).join("\n") +
-    "\n\nSend order to WhatsApp?")) {
-    window.open("https://wa.me/2347085192808?text="
-      + encodeURIComponent(message), "_blank");
-  }
+    const title = document.createElement("strong");
+    title.textContent = name;
+    item.appendChild(title);
+
+    const controls = document.createElement("div");
+    controls.className = "cart-controls";
+
+    const minus = document.createElement("button");
+    minus.textContent = "−";
+    minus.onclick = () => {
+      basket[name]--;
+      if (basket[name] <= 0) delete basket[name];
+      updateCart();
+      showCart();
+    };
+
+    const count = document.createElement("span");
+    count.textContent = qty;
+
+    const plus = document.createElement("button");
+    plus.textContent = "+";
+    plus.onclick = () => {
+      basket[name]++;
+      updateCart();
+      showCart();
+    };
+
+    const remove = document.createElement("button");
+    remove.className = "cart-remove";
+    remove.textContent = "Delete";
+    remove.onclick = () => {
+      delete basket[name];
+      updateCart();
+      showCart();
+    };
+
+    controls.append(minus, count, plus, remove);
+    item.appendChild(controls);
+    content.appendChild(item);
+  });
+
+  const checkout = document.createElement("button");
+  checkout.className = "cart-gold";
+  checkout.style.marginTop = "18px";
+  checkout.style.width = "100%";
+  checkout.textContent = "Order on WhatsApp";
+
+  checkout.onclick = () => {
+    const message =
+      "Hello Teebayos Pastries! I want to order:\n\n" +
+      Object.entries(basket)
+        .map(([name, qty]) => name + " × " + qty)
+        .join("\n") +
+      "\n\nPlease confirm availability and price.";
+
+    window.open(
+      "https://wa.me/2347085192808?text=" +
+      encodeURIComponent(message),
+      "_blank"
+    );
+  };
+
+  content.appendChild(checkout);
+}
+
+cartButton.onclick = showCart;
+
+panel.onclick = e => {
+  if (e.target === panel) panel.hidden = true;
 };
 </script></body>
 </html>
